@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Dark glass backdrop -->
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="320"
+                android:endY="180"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#0C172B" android:offset="0" />
+                <item android:color="#050912" android:offset="0.6" />
+                <item android:color="#020408" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle glass dock pill outline -->
+    <path
+        android:fillColor="#1AFFFFFF"
+        android:pathData="M64,128h192a14,14 0 0,1 14,14v0a14,14 0 0,1 -14,14h-192a14,14 0 0,1 -14,-14v0a14,14 0 0,1 14,-14z"
+        android:strokeColor="#33FFFFFF"
+        android:strokeWidth="1" />
+
+    <!-- Dock tile accents -->
+    <path android:fillColor="#00A8E1" android:pathData="M86,134h16a4,4 0 0,1 4,4v8a4,4 0 0,1 -4,4h-16a4,4 0 0,1 -4,-4v-8a4,4 0 0,1 4,-4z" />
+    <path android:fillColor="#3B82F6" android:pathData="M118,134h16a4,4 0 0,1 4,4v8a4,4 0 0,1 -4,4h-16a4,4 0 0,1 -4,-4v-8a4,4 0 0,1 4,-4z" />
+    <path android:fillColor="#E50914" android:pathData="M150,134h16a4,4 0 0,1 4,4v8a4,4 0 0,1 -4,4h-16a4,4 0 0,1 -4,-4v-8a4,4 0 0,1 4,-4z" />
+    <path android:fillColor="#FF3B30" android:pathData="M182,134h16a4,4 0 0,1 4,4v8a4,4 0 0,1 -4,4h-16a4,4 0 0,1 -4,-4v-8a4,4 0 0,1 4,-4z" />
+    <path android:fillColor="#38BDF8" android:pathData="M222,135a7,7 0 1,0 0,14a7,7 0 1,0 0,-14z" />
+
+    <!-- Glass Dock four-point star emblem -->
+    <path android:pathData="M160,30 Q160,72 202,72 Q160,72 160,114 Q160,72 118,72 Q160,72 160,30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="202"
+                android:endY="114"
+                android:startX="118"
+                android:startY="30"
+                android:type="linear">
+                <item android:color="#4285F4" android:offset="0" />
+                <item android:color="#9B72CB" android:offset="0.5" />
+                <item android:color="#D96570" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

@@ -1,0 +1,11 @@
+[versions]
+agp = "9.5.3"
+dadb = "2.0.0"
+junit = "4.13.2"
+
+[libraries]
+dadb = { module = "dev.mobile:dadb", version.ref = "dadb" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

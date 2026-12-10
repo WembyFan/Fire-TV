@@ -1,0 +1,148 @@
+GLASS DOCK + GLASS REMOTE - INSTALL GUIDE
+=========================================
+
+What's in this folder
+---------------------
+  GlassRemote.apk   Phone app: Fire TV remote, keyboard, "Send to TV", and Fire TV setup
+                    (it carries Glass Dock inside it, so you don't need a PC)
+  app-release.apk   Glass Dock launcher for the TV (only needed for the PC route)
+  install.ps1       PC installer for Windows (alternative route)
+  install.sh        PC installer for macOS / Linux (alternative route)
+  INSTALL.txt       This file
+
+Choose ONE route: A (phone, recommended) or B (PC).
+
+
+STEP 1 - Fire TV Stick: turn on ADB debugging (both routes)
+-----------------------------------------------------------
+  1. Settings > My Fire TV > About. Highlight the device name and press
+     Select 7 times until it says you are a developer.
+  2. Press Back. Open Developer Options and turn ADB Debugging ON.
+  3. Settings > My Fire TV > About > Network: note the IP address
+     (for example 192.168.1.50).
+
+  ADB debugging stays ON afterwards so the phone app keeps working.
+  Only press OK on the TV's "Allow debugging?" prompt when YOU are connecting
+  something. Never port-forward 5555 on your router.
+
+
+ROUTE A - FROM YOUR PHONE (recommended)
+=======================================
+
+A1. Install Glass Remote on the phone
+  - Copy GlassRemote.apk to the phone (or download it there) and open it.
+  - Android will ask to allow installs from that app (Files / Chrome):
+    allow it, then press Install.
+  - Play Protect may warn it's from an unknown developer (it's your own
+    build): choose "More details > Install anyway".
+
+A2. Connect to the TV
+  - Phone and TV must be on the same Wi-Fi.
+  - Open Glass Remote. Tap "Find" (or type the TV's IP) and "Connect".
+  - On the TV: tick "Always allow from this computer" and press OK.
+  - The status turns green: "Connected to ...".
+
+A3. Set up the TV
+  - Setup tab > "Run full setup". This debloats the TV, installs Glass Dock
+    as the home screen, keeps Netflix/Disney+/YouTube unrestricted, then
+    restarts the TV.
+  - After about a minute, tap Connect again.
+  - Setup tab > "Check that updates are blocked". If it says updates are
+    still ON, add the listed domains to your router / Pi-hole / AdGuard DNS
+    blocklist (see "Blocking updates" below).
+
+Using Glass Remote
+  Remote     D-pad, OK, Back, Home, Menu, play/pause, rewind/forward, volume.
+             Hold an arrow to scroll. The phone's volume buttons control the
+             TV while the Remote tab is open (turn that off in Setup tab >
+             This phone).
+             "Buttons / Touchpad": the touchpad moves the pointer in Glass
+             Dock's website viewer (tap = click, two fingers = scroll).
+             Anywhere else, swipe to move and tap for OK.
+             "Power": sleep now, wake up, or a sleep timer (30 min to 2 h).
+             The timer runs on the TV, so your phone can be off. It puts the
+             Fire TV Stick to sleep; whether the TV itself switches off
+             depends on your TV's HDMI-CEC setting.
+  Keyboard   Select a text box on the TV, then type on the phone. With
+             "Live typing" on, letters appear as you type. (Emoji and
+             accented letters can't be typed on Fire TV.)
+  Apps       Every app on the TV plus your pinned websites. Tap to open.
+             (The list comes from Glass Dock. Tap Refresh after installing
+             an app on the TV.)
+  Links      Type an address, then "Open on TV" or "Pin to TV Home".
+             YouTube, Netflix and Disney+ links open in their own apps on the
+             TV; other links open in Glass Dock's website viewer.
+  Share      In Chrome or any app: Share > "Send to TV".
+  Setup      Back up / Restore: saves Glass Dock's Home layout, pinned
+             websites, screensaver, weather and remote-button settings to a
+             file on the phone. After a factory reset: run setup, then Restore.
+
+Outside the app
+  - While connected, a remote sits in the notification shade and on the lock
+    screen (back, rewind, play/pause, forward, home; expand it for volume,
+    mute, sleep and hide). It hides itself after 30 minutes unused, when the
+    phone leaves the Wi-Fi, or when you tap X. Turn it off in Setup tab >
+    This phone.
+  - Quick Settings tiles: pull down the shade twice, tap the pencil (edit)
+    button and drag "TV play/pause" and/or "TV sleep" into your tiles. They
+    work even when Glass Remote is closed (the first tap takes a few seconds
+    while it connects).
+
+Updating from an earlier version
+  - Install the new GlassRemote.apk over the old one (settings and the TV
+    pairing are kept).
+  - Then Setup tab > "Install / update Glass Dock only". The Apps tab, backup,
+    touchpad pointer and reliable link sending need this new Glass Dock.
+
+
+ROUTE B - FROM A PC (alternative)
+=================================
+  1. Install ADB.  Windows: winget install Google.PlatformTools
+                   macOS:   brew install android-platform-tools
+                   Linux:   sudo apt install adb
+     (On Windows open a NEW PowerShell window afterwards.)
+  2. adb connect 192.168.1.50:5555       (your TV's IP; accept the prompt on the TV)
+  3. In this folder:
+        Unblock-File .\install.ps1
+        .\install.ps1
+     If scripts are blocked:  powershell -ExecutionPolicy Bypass -File .\install.ps1
+     macOS / Linux:           bash ./install.sh
+  4. After the restart:  adb connect 192.168.1.50:5555
+                         adb shell pm list packages -d
+     If "com.amazon.device.software.ota" is NOT listed, see "Blocking updates".
+
+
+BLOCKING UPDATES
+----------------
+  Newer Fire OS versions refuse to disable the system updater. If the check
+  says updates are still on, block these on your router / Pi-hole / AdGuard:
+
+    softwareupdates.amazon.com
+    updates.amazon.com
+    prod.ota-cloudfront.net
+    d1s31zyz7dcc2d.cloudfront.net
+    amzdigital-a.akamaihd.net
+    amzdigitaldownloads.edgesuite.net
+
+  (This blocks updates for every Fire device on your network.)
+
+
+PINNED WEBSITES ON THE TV
+-------------------------
+  Add from the phone (Links tab / Share > Send to TV), or on the TV: press the
+  Menu button (three lines) > Pinned Websites > type address > "+ Add to Home".
+  Inside a website on the TV:
+    Arrows = move pointer (page scrolls at the edges)   Select = click
+    Menu = switch to the page's own D-pad navigation      Back = back / close
+  Home holds 8 tiles in total (apps + websites).
+
+
+GOOD TO KNOW
+------------
+  - Amazon Appstore background is restricted: update apps manually now and then.
+  - Alexa voice on the remote will likely stop working.
+  - In-app updates are off in this custom Glass Dock build.
+  - Undo a disabled Amazon app:  adb shell pm enable <package-name>
+    Undo everything:             factory reset the TV.
+  - Lost your phone? On the TV: Developer Options > Revoke USB debugging
+    authorisations.

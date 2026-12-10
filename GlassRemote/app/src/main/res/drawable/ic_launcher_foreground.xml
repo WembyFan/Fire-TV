@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A simple remote: rounded body, D-pad ring with centre button, two small keys. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFDCE4EE"
+        android:strokeWidth="3.5"
+        android:pathData="M44,30 h20 a8,8 0 0 1 8,8 v34 a8,8 0 0 1 -8,8 h-20 a8,8 0 0 1 -8,-8 v-34 a8,8 0 0 1 8,-8 z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF38BDF8"
+        android:strokeWidth="3"
+        android:pathData="M54,37 a9,9 0 1 1 0,18 a9,9 0 1 1 0,-18 z" />
+    <path
+        android:fillColor="#FF38BDF8"
+        android:pathData="M54,42.5 a3.5,3.5 0 1 1 0,7 a3.5,3.5 0 1 1 0,-7 z" />
+    <path
+        android:fillColor="#FFDCE4EE"
+        android:pathData="M47,62 a3,3 0 1 1 0,6 a3,3 0 1 1 0,-6 z M61,62 a3,3 0 1 1 0,6 a3,3 0 1 1 0,-6 z" />
+</vector>

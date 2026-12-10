@@ -1,0 +1,9 @@
+# Keep rules for Glass Dock release builds (R8)
+-keep class androidx.core.content.FileProvider { *; }
+-keep class com.glassdock.launcher.HomeRedirectService { *; }
+-keep class com.glassdock.launcher.HomeActivity { *; }
+-keep class com.glassdock.launcher.AllAppsActivity { *; }
+-keep class com.glassdock.launcher.SettingsHubActivity { *; }
+-keep class com.glassdock.launcher.ScreensaverActivity { *; }
+-keep class com.glassdock.launcher.WebViewActivity { *; }
+-keep class com.glassdock.launcher.RemoteLinkActivity { *; }

@@ -1,0 +1,50 @@
+site_name: GlassDock
+site_url: https://glassdock.dev/
+site_author: Leonard Haddad
+site_description: A lightweight, ad-free, dark-glass custom TV launcher for Fire TV Stick, Android TV, and Google TV.
+repo_url: https://github.com/leolion3/GlassDock
+repo_name: GlassDock
+
+plugins: []
+
+theme:
+  name: material
+  custom_dir: overrides
+  favicon: static/img/favicon.png
+  palette:
+    scheme: slate
+    primary: custom
+    accent: light blue
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - content.code.copy
+    - content.tabs.link
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - toc.integrate
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/lightbox.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true

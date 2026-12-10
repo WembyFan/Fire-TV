@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Glass Remote</string>
+    <string name="share_label">Send to TV</string>
+    <string name="tile_play_pause">TV play/pause</string>
+    <string name="tile_sleep">TV sleep</string>
+
+    <style name="Theme.GlassRemote" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/gr_background</item>
+        <item name="android:statusBarColor">@color/gr_background</item>
+        <item name="android:navigationBarColor">@color/gr_background</item>
+        <item name="android:colorAccent">@color/gr_accent</item>
+        <item name="android:colorPrimary">@color/gr_background</item>
+    </style>
+
+    <style name="Theme.GlassRemote.Sheet" parent="android:Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/gr_accent</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+    </style>
+
+    <color name="gr_background">#FF070B14</color>
+    <color name="gr_accent">#FF38BDF8</color>
+    <color name="ic_bg_top">#FF1E3A5F</color>
+</resources>

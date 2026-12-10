@@ -1,0 +1,23 @@
+# Build output and local settings (each project also has its own .gitignore)
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.vs/
+
+# Generated: Glass Remote copies Glass Dock's APK in here when it builds
+GlassRemote/app/src/main/assets/glassdock.apk
+
+# Ready-made APKs and zips go in GitHub Releases, not in git
+*.apk
+*.zip
+
+# Signing keys
+*.jks
+*.keystore
+
+# Emulator screenshots from testing
+screens/
